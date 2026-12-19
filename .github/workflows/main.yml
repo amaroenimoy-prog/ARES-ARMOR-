@@ -1,4 +1,4 @@
-name: Build Ares Armor
+name: Build Nue Wings
 
 on:
   push:
@@ -8,32 +8,25 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
+      - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: 21
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: 9.2.0
-
       - name: Unzip project
         run: |
-          unzip -q ares_armor_mod_project.zip -d work
-          ls work
+          mkdir work
+          unzip -q nuewings-project-new-model.zip -d work
 
-      - name: Build mod
-        working-directory: work/ares_armor
-        run: gradle build --no-daemon
+      - name: Build
+        working-directory: work
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
 
-      - name: Upload mod jar
-        uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v4
         with:
-          name: ares_armor-jar
-          path: work/ares_armor/build/libs/*.jar
-          
+          name: nuewings-jar
+          path: work/build/libs/*.jar
